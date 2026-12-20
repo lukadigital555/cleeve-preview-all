@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleeve Handyman homepage mockups</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  /* Preview tool only: deliberately neutral so it never reads as part of a design. */
+  :root { --bar: #1d1f22; --bar2: #2a2d31; --txt: #e6e6e6; --dim: #9a9ea4; --on: #ffffff; --stage: #e9eaec; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; background: var(--stage); display: flex; flex-direction: column; }
+  .bar { background: var(--bar); color: var(--txt); display: flex; align-items: center; gap: 18px; padding: 8px 14px; flex-wrap: wrap; }
+  .bar h1 { font-size: 13px; font-weight: 600; margin: 0 8px 0 0; white-space: nowrap; }
+  .bar h1 span { color: var(--dim); font-weight: 400; }
+  .group { display: flex; background: var(--bar2); border-radius: 4px; padding: 2px; }
+  .group button { background: none; border: 0; color: var(--dim); font: inherit; padding: 6px 11px; border-radius: 3px; cursor: pointer; white-space: nowrap; }
+  .group button:hover { color: var(--on); }
+  .group button[aria-pressed="true"] { background: #4a4f56; color: var(--on); }
+  .group button b { font-weight: 600; margin-right: 4px; }
+  #versions button { position: relative; }
+  .vtip { position: fixed; z-index: 100; width: 320px; padding: 11px 14px 12px; background: #000; color: #e6e6e6; border-radius: 6px; font-size: 12.5px; line-height: 1.45; text-align: left; box-shadow: 0 6px 20px rgba(0,0,0,.4); pointer-events: none; display: none; }
+  .vtip b { display: block; color: #fff; font-weight: 600; margin-bottom: 6px; }
+  .vtip ul { margin: 0; padding: 0 0 0 16px; }
+  .vtip li { margin: 2px 0; padding-left: 2px; }
+  .vtip li::marker { color: #9a9ea4; }
+  .spacer { flex: 1; }
+  .bar a { color: var(--dim); text-decoration: none; }
+  .bar a:hover { color: var(--on); text-decoration: underline; }
+  .note { background: var(--bar2); color: var(--txt); padding: 7px 14px; display: flex; gap: 10px; align-items: baseline; border-top: 1px solid #000; }
+  .note b { white-space: nowrap; }
+  .note span { color: #c3c6ca; }
+  .stage { flex: 1; overflow: auto; display: flex; justify-content: center; align-items: flex-start; gap: 28px; padding: 20px; }
+  .frame { flex: none; display: flex; flex-direction: column; gap: 6px; }
+  .frame .lbl { color: #5f6368; font-size: 12px; display: flex; justify-content: space-between; }
+  .frame .box { overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+  .frame iframe { border: 0; display: block; transform-origin: 0 0; background: #fff; }
+  kbd { font: 11px ui-monospace, monospace; color: var(--dim); border: 1px solid #44484e; border-radius: 3px; padding: 0 4px; }
+  .keys { color: var(--dim); white-space: nowrap; }
+  @media (max-width: 900px) { .keys { display: none; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Cleeve Handyman <span>· Phase 1 homepage</span></h1>
+  <div class="group" id="versions" role="group" aria-label="Version"><button data-ver="2.5">v2.5</button><button data-ver="2.4">v2.4</button><button data-ver="2.3">v2.3</button><button data-ver="2.2">v2.2</button><button data-ver="2.1">v2.1</button><button data-ver="2.0">v2.0</button><button data-ver="1.9">v1.9</button><button data-ver="1.8">v1.8</button><button data-ver="1.7">v1.7</button><button data-ver="1.6">v1.6</button><button data-ver="1.5">v1.5</button><button data-ver="1.4">v1.4</button><button data-ver="1.3">v1.3</button><button data-ver="1.2">v1.2</button><button data-ver="1.1">v1.1</button><button data-ver="1.0">v1.0</button></div>
+  <div class="group" id="concepts" role="group" aria-label="Concept"></div>
+  <div class="group" id="views" role="group" aria-label="Viewport">
+    <button data-view="desktop">Desktop</button>
+    <button data-view="tablet">Tablet</button>
+    <button data-view="mobile">Mobile</button>
+    <button data-view="both">Desktop + mobile</button>
+  </div>
+  <span class="spacer"></span>
+  <span class="keys"><kbd>1</kbd>–<kbd>5</kbd> variation · <kbd>D</kbd> <kbd>T</kbd> <kbd>M</kbd> <kbd>B</kbd> view</span>
+  <a id="open" href="#" target="_blank" rel="noopener">Open on its own ↗</a>
+</header>
+<div class="note" id="note"></div>
+<main class="stage" id="stage"></main>
+
+<script>
+  var VERSIONS = {
+    '2.5': [
+      { file: 'v2.5/01-clean-tabs.html', anchor: 'footer', name: 'Clean tabs', note: 'Mobile footer: five tidy tabs (services, Areas we cover, Company) with a down chevron and one set of dividers. The link pills are gone.' },
+      { file: 'v2.5/02-card-tabs.html', anchor: 'footer', name: 'Card tabs', note: 'Mobile footer: each tab is a soft rounded card, Areas we cover and Company are cards too.' },
+      { file: 'v2.5/03-quick-actions.html', anchor: 'footer', name: 'Quick actions first', note: 'Mobile footer: Call, WhatsApp and Email buttons under the logo, then the five tabs.' },
+      { file: 'v2.5/04-four-tabs.html', anchor: 'footer', name: 'Four tabs', note: 'Mobile footer: Company becomes a fourth tab, so only the logo, tabs and contact details show.' },
+      { file: 'v2.5/05-minimal.html', anchor: 'footer', name: 'Minimal', note: 'Mobile footer: Call and WhatsApp buttons, five short tabs (including Company and Contact us), nothing else.' }
+    ],
+    '2.4': [
+      { file: 'v2.4/01-contact-band.html', anchor: 'footer', name: 'Contact band + columns', note: 'Phone, email and Get a quote across the top, then Inside, Outside, Commercial and Company link columns.' },
+      { file: 'v2.4/02-brand-left.html', anchor: 'footer', name: 'Brand and contact left', note: 'Logo and a labelled contact list on the left, the four link columns on the right.' },
+      { file: 'v2.4/03-cta-strip.html', anchor: 'footer', name: 'Call-to-action strip', note: 'A "Need a hand?" strip with Get a quote and the phone number, then logo and link columns.' },
+      { file: 'v2.4/04-light-footer.html', anchor: 'footer', name: 'Light footer', note: 'Same layout as #2 on a light background with an amber top line, so the page does not end on navy.' },
+      { file: 'v2.4/05-compact.html', anchor: 'footer', name: 'Compact (chosen)', note: 'Chosen footer. Logo and links on one row, three service groups (four links each plus All services) that collapse into tabs on mobile only, contact details in a single strip.' }
+    ],
+    '2.3': [
+      { file: 'v2.3/01-warm-tint.html', anchor: 'quote', name: 'Warm tint section',
+        note: 'v2.2 step-by-step form developed: eight consolidated job types (down from nine) where picking one swaps the options for a second set of 4-5 specific ones (each ending in "Something else", with a change link; Commercial & landlord goes one layer deeper by property type), a lighter, shorter form, step 2 follow-ups that change to match the job, "Something else" turns into a text box, and a "what happens next" note. The quote section sits on a warm cream band; Areas we cover is white.' },
+      { file: 'v2.3/02-blue-tint.html', anchor: 'quote', name: 'Cool tint section',
+        note: 'Same form. The quote section sits on a light blue-grey band; Areas we cover stays paper.' },
+      { file: 'v2.3/03-accent-divider.html', anchor: 'quote', name: 'Amber accent + divider',
+        note: 'Same form. White section, an amber bar across the top of the card, and an amber rule between Get a quote and Areas we cover.' },
+      { file: 'v2.3/04-curved-edge.html', anchor: 'quote', name: 'Curved edge',
+        note: 'Same form. The quote band ends in a soft curve into a white Areas section.' },
+      { file: 'v2.3/05-framed-panel.html', anchor: 'quote', name: 'Framed panel',
+        note: 'Same form. The whole quote block sits in a rounded cream panel on a white section, with Areas on paper below.' },
+    ],
+    '2.2': [
+      { file: 'v2.2/01-modern-split.html', anchor: 'quote', name: 'Split with modern form',
+        note: 'Same split layout. The form is rebuilt: tap-to-select job types, floating labels on soft filled fields, a "best way to reach you" choice, and a photo button. Contact details are now one quiet line under the form.' },
+      { file: 'v2.2/02-step-by-step.html', anchor: 'quote', name: 'Step-by-step form',
+        note: 'A centred card with a three-step form (The job, Where and when, About you) and a progress bar. Short steps feel lighter on mobile.' },
+      { file: 'v2.2/03-navy-panel.html', anchor: 'quote', name: 'Navy panel + compact form',
+        note: 'Navy intro panel with the three steps on the left, a shorter single form on the right (no address, optional photos).' },
+      { file: 'v2.2/04-wide-card.html', anchor: 'quote', name: 'Wide card',
+        note: 'Centred heading and three steps along the top, then one wide card: the job on the left, your details on the right.' },
+      { file: 'v2.2/05-sentence-form.html', anchor: 'quote', name: 'Sentence form',
+        note: 'The form reads as a sentence ("Hi, I am ... I need help with ... at ...") with a notes box and photo button below. The most conversational.' },
+    ],
+    '2.1': [
+      { file: 'v2.1/01-v14-two-rows.html', anchor: 'work', name: '1.4 style, two rows',
+        note: 'v2.0 with the recent-work section back to the v1.4 look in two rows of smaller tiles, plain photos, project title and Cheltenham pin both under each photo. "Local projects around Cheltenham".' },
+      { file: 'v2.1/02-two-rows.html', anchor: 'work', name: 'Two larger rows',
+        note: 'Two rows of bigger photos scrolling in opposite directions. Calmer and easier to read. "Recent jobs in Cheltenham".' },
+      { file: 'v2.1/03-photo-grid.html', anchor: 'work', name: 'Photo grid',
+        note: 'No movement: eight photos in a tidy four-by-two grid, two across on mobile. "Our work around Cheltenham".' },
+      { file: 'v2.1/04-carousel.html', anchor: 'work', name: 'Carousel',
+        note: 'One row of all eleven jobs, four visible, with arrows to match the services carousels. "Finished jobs in Cheltenham".' },
+      { file: 'v2.1/05-feature-grid.html', anchor: 'work', name: 'Feature photo + grid',
+        note: 'One large feature photo with four smaller ones beside it. "Work we have done in Cheltenham".' },
+    ],
+    '2.0': [
+      { file: 'v2.0/01-soft-icons.html', anchor: 'services', name: 'Soft icons',
+        note: 'Services as three carousels (Inside the home, Outside the home, Commercial & property maintenance), six cards each, four visible, arrows to scroll. Also: Why Cleeve laid out like What we do with an About us link, project titles back under the photos with the location inside, Services aligned in the menu, and a three-column services menu. Commercial wording is a draft.' },
+      { file: 'v2.0/02-round-icons.html', anchor: 'services', name: 'Round icons',
+        note: 'Same carousels with solid amber round icons and centred text.' },
+      { file: 'v2.0/03-outline.html', anchor: 'services', name: 'Outline cards',
+        note: 'Same carousels with navy line icons on white cards with a fine border. The quietest.' },
+      { file: 'v2.0/04-detail.html', anchor: 'services', name: 'Detail cards',
+        note: 'Same carousels with three short bullets on each card (drafted for the new services; approve).' },
+      { file: 'v2.0/05-compact-cards.html', anchor: 'services', name: 'Compact cards',
+        note: 'Same carousels with smaller horizontal cards (icon beside name and one line). Shortest section.' },
+    ],
+    '1.9': [
+      { file: 'v1.9/01-three-rows.html', anchor: 'areas', name: 'Three marquee rows',
+        note: 'New “Areas we cover” section between the quote form and the footer (on v1.8 #2). Town tags with a map pin scroll in three rows, alternate rows in opposite directions, like the projects marquee. Area list is a placeholder; confirm.' },
+      { file: 'v1.9/02-intro-beside.html', anchor: 'areas', name: 'Intro beside rows',
+        note: 'The heading on the left and the scrolling rows on the right, closest to the Tivoli site layout. Compact on desktop.' },
+      { file: 'v1.9/03-tag-cloud.html', anchor: 'areas', name: 'Tag cloud',
+        note: 'No movement: every area as a tag, centred under the heading. All towns visible at once.' },
+      { file: 'v1.9/04-columns.html', anchor: 'areas', name: 'Columns list',
+        note: 'A plain four-column list with fine dividers and pins. The quietest option and the easiest to scan.' },
+      { file: 'v1.9/05-base-and-nearby.html', anchor: 'areas', name: 'Base and nearby',
+        note: 'Cheltenham gets its own card as the home base; every other area sits beside it as a “Nearby” tag. Makes Cheltenham the clear priority.' },
+    ],
+    '1.8': [
+      { file: 'v1.8/01-keywords-first.html', anchor: 'top', name: 'Keywords first',
+        note: 'v1.7 #5 hero, Cheltenham only. Opens with the search terms: “Handyman, DIY and home improvement services in Cheltenham”, then the jobs. Strongest for SEO, slightly formal.' },
+      { file: 'v1.8/02-natural.html', anchor: 'top', name: 'Natural (suggested)',
+        note: '“Your Cheltenham handyman for odd jobs, DIY repairs and home improvements, plus fencing, decking and landscaping outside.” Reads like a person, still hits handyman, DIY, home improvements and landscaping.' },
+      { file: 'v1.8/03-inside-outside.html', anchor: 'top', name: 'Inside and outside',
+        note: 'Mirrors the two service rows: handyman and DIY inside the home, landscaping, fencing and decking outside. Longest of the five.' },
+      { file: 'v1.8/04-short.html', anchor: 'top', name: 'Short',
+        note: '“Handyman, home improvements and landscaping in Cheltenham” first, then the other jobs in one short line. The lightest hero.' },
+      { file: 'v1.8/05-handyman-and-garden.html', anchor: 'top', name: 'Handyman and garden',
+        note: 'Leads with the business description, “Cheltenham handyman and garden services”, then one list of every job.' },
+    ],
+    '1.7': [
+      { file: 'v1.7/01-clearer-ticks.html', anchor: 'top', name: 'Clearer ticks',
+        note: 'v1.6 #1 with only the ticks changed: four ticks (15+ years, homes, landlords & commercial, fully insured, free no-obligation quotes). “Fully insured” and “free quotes” are placeholders: confirm they are true.' },
+      { file: 'v1.7/02-clearer-wording.html', anchor: 'top', name: 'Clearer wording',
+        note: 'Kicker becomes “Homes, landlords & businesses” and the paragraph names the work (repairs, fitted furniture, landlords). Three ticks, with the middle one “Homes, landlords & businesses”.' },
+      { file: 'v1.7/03-two-audiences.html', anchor: 'top', name: 'Homes and businesses',
+        note: 'The paragraph splits into two short labelled lines, Homes and Businesses, each listing typical jobs. Ticks lean on reliability (“Reliable, tidy and on time”, “Homes, shops & offices”). Most explicit, heaviest hero.' },
+      { file: 'v1.7/04-quiet-link.html', anchor: 'top', name: 'Quiet commercial link',
+        note: 'Original paragraph, plus one understated line under the buttons: “Landlord, shop or office? Commercial & property maintenance →”, which would link to a short commercial page in Phase 2.' },
+      { file: 'v1.7/05-combined.html', anchor: 'top', name: 'Combined (suggested)',
+        note: 'Four ticks, the paragraph that names landlords and businesses, the quiet commercial link, and the services intro mentioning homeowners, landlords and businesses.' },
+    ],
+    '1.6': [
+      { file: 'v1.6/01-soft-icons.html', anchor: 'services', name: 'Soft icons',
+        note: 'v1.5 #1 refined. Eight white cards with a soft amber-tinted icon tile; interior services in row one, exterior in row two. The amber bar under the header and the new in-photo project captions apply to all five.' },
+      { file: 'v1.6/02-round-icons.html', anchor: 'services', name: 'Round icons',
+        note: 'Same cards with a solid amber round icon and centred text. A little warmer and more playful.' },
+      { file: 'v1.6/03-outline.html', anchor: 'services', name: 'Outline cards',
+        note: 'Navy line icons on white cards with a fine border; an amber line draws in on hover. The quietest of the five.' },
+      { file: 'v1.6/04-detail.html', anchor: 'services', name: 'Detail cards',
+        note: 'Navy icon tiles with three short bullets per card showing what each service covers (wording from the current site and Facebook posts; approve).' },
+      { file: 'v1.6/05-group-panels.html', anchor: 'services', name: 'Group panels',
+        note: 'Two panels, Inside the home and Outside, each a tidy list of four services with icon, name and one line. The most compact option.' },
+    ],
+    '1.5': [
+      { file: 'v1.5/01-icon-cards.html', name: 'Icon cards',
+        note: 'v1.4 #3 with only the services changed. Eight white cards with an icon, name and one line, under “Inside the home” and “Outside” labels. No photos, so the hero and project strip carry the imagery.' },
+      { file: 'v1.5/02-panels.html', name: 'Two panels',
+        note: 'Two white panels, Inside the home and Outside, each with one photo above a tidy list of four services. Two photos instead of eight, and no text over images.' },
+      { file: 'v1.5/03-tabs.html', name: 'Tabs',
+        note: 'A switch between Inside the home and Outside, with one photo beside a clean list of four services. The most compact option on mobile.' },
+      { file: 'v1.5/04-hairline.html', name: 'Hairline grid',
+        note: 'No cards and no photos: a calm grid divided by fine lines, one row per group, with icons in amber. The most understated option.' },
+      { file: 'v1.5/05-accordion.html', name: 'Accordion',
+        note: 'Two white columns of services that open to show what each covers, with a link to the service page. More detail for visitors and search engines without making the page longer.' },
+    ],
+    '1.4': [
+      { file: 'v1.4/01-mosaic.html', name: 'Four photos',
+        note: 'v1.3 #1 with the fixes: recent work as two rows of local projects scrolling in opposite directions (project type and a Cheltenham pin), contact details grouped into one “Prefer to talk it through?” card, no white gap above the footer on mobile.' },
+      { file: 'v1.4/02-single-photo.html', name: 'Single photo',
+        note: 'v1.3 #2 with the same fixes; the contact card sits inside the navy panel beside the amber form.' },
+      { file: 'v1.4/03-mixed-mosaic.html', name: 'Inside + outside photos',
+        note: 'v1.3 #3 (recommended) with the same fixes.' },
+      { file: 'v1.4/04-mosaic-cleaning.html', name: 'Four photos + cleaning row',
+        note: 'v1.3 #4 with the same fixes.' },
+      { file: 'v1.4/05-photo-cleaning.html', name: 'Single photo + cleaning row',
+        note: 'v1.3 #5 with the same fixes.' }
+    ],
+    '1.3': [
+      { file: 'v1.3/01-mosaic.html', name: 'Four photos',
+        note: 'From v1.1 #1: four project photos in the hero, no amber contact bar, one quote button with the phone as a quiet link. Eight short service cards mixing inside and outside work. Recent work photo grid, values on navy, amber form.' },
+      { file: 'v1.3/02-single-photo.html', name: 'Single photo',
+        note: 'From v1.1 #2: one large hero photo, the same eight short cards, recent work grid, values on navy, navy contact panel beside the amber form.' },
+      { file: 'v1.3/03-mixed-mosaic.html', name: 'Inside + outside photos',
+        note: 'Four-photo hero mixing inside and outside work (fitted wardrobe and kitchen are placeholders), so both sides show from the first screen. Eight short cards below.' },
+      { file: 'v1.3/04-mosaic-cleaning.html', name: 'Four photos + cleaning row',
+        note: 'Closest to v1.1 #1: six cards (three inside, three outside) plus the exterior cleaning row with the partner link. No amber bar.' },
+      { file: 'v1.3/05-photo-cleaning.html', name: 'Single photo + cleaning row',
+        note: 'Closest to v1.1 #2 layout with six cards plus the cleaning row, light values, navy panel and amber form.' }
+    ],
+    '1.2': [
+      { file: 'v1.2/01-split-list.html', name: 'Inside / outside list',
+        note: 'Single-photo hero with one quote button (phone as a quiet link), no contact strip. Services split into Inside the home and Outside: two short lists with a round photo and one line each. Dashed outlines mark Unsplash placeholders.' },
+      { file: 'v1.2/02-split-tiles.html', name: 'Inside / outside tiles',
+        note: 'Two rows of four photo tiles, Inside the home and Outside, each with the name and one line. On phones the tiles become compact rows.' },
+      { file: 'v1.2/03-tabs.html', name: 'Inside / outside tabs',
+        note: 'One set of tiles with an Inside the home / Outside switch, so the section stays short. Swipeable recent work, light values.' },
+      { file: 'v1.2/04-panels.html', name: 'Two panels',
+        note: 'Two side-by-side panels, Inside the home and Outside, each a photo with four service links. Amber form beside a plain contact list.' },
+      { file: 'v1.2/05-photo-left.html', name: 'Photo left + list',
+        note: 'Hero photo on the left with the text on the right, inside / outside lists, recent work grid, light values.' }
+    ],
+    '1.1': [
+      { file: 'v1.1/01-split-mosaic.html', name: '#4 refined',
+        note: 'Closest to 1.0 #4: four project photos in the hero, amber contact strip, four service cards plus an exterior cleaning row, swipeable recent work, values on navy, amber quote form. Softer corners throughout; areas and extra services moved into the Services dropdown and footer.' },
+      { file: 'v1.1/02-single-photo.html', name: '#4 single photo',
+        note: 'One large rounded project photo in the hero (from #2), amber strip, five service cards plus an All services card, photo grid of recent work, and #2’s navy panel beside the amber form.' },
+      { file: 'v1.1/03-inset-strip.html', name: '#4 inset strip',
+        note: 'A wide photo over two smaller ones, with the amber contact strip lifted into a rounded bar overlapping the hero. Values on a light background; amber form on a soft grey section.' },
+      { file: 'v1.1/04-photo-rows.html', name: '#4 service list',
+        note: 'Photo collage in the hero; services shown as an easy-to-scan list with rounded thumbnails instead of cards. Otherwise the #4 strip, navy values and amber form.' },
+      { file: 'v1.1/05-quick-card.html', name: '#4 quote card',
+        note: 'The amber strip becomes an amber “Start your quote” card overlapping the hero (desktop). Service cards, recent work grid, light values, navy panel with amber form.' }
+    ],
+    '1.0': [
+      { file: 'v1.0/concepts/01-subtle-refresh.html', name: 'Subtle refresh',
+        note: 'The current page, tidied: same centred navy hero, overlapping cards with amber bars, handyman image and amber quote panel. Calmer type, consistent spacing, labelled form fields.' },
+      { file: 'v1.0/concepts/02-refined-classic.html', name: 'Refined classic',
+        note: 'Same order, left-aligned. Logo gains its wordmark and phone in the header; hero shows a real project photo; cards use text links instead of three amber bars; contact details in a navy side panel.' },
+      { file: 'v1.0/concepts/03-structured.html', name: 'Structured',
+        note: 'Keeps the centred hero and overlapping tiles, adds a slim contact bar and white header. Services become a ruled, linked list; values move to a light row; the quote form sits on navy.' },
+      { file: 'v1.0/concepts/04-split-hero.html', name: 'Split hero',
+        note: 'Navy hero split with four real project photos, then an amber contact strip. Fuller services grid including the partner cleaning services; amber quote panel kept; fuller footer.' },
+      { file: 'v1.0/concepts/05-contemporary.html', name: 'Contemporary',
+        note: 'White sticky header with phone, edge-to-edge hero photo, featured services plus a grouped index, values beside the intro, grouped quote form, sticky call/quote bar on mobile.' }
+    ]
+  };
+  var CONCEPTS = VERSIONS['1.1'];
+  var VERSION_TIPS = {
+    '2.5': { s: 'Mobile footer, five looks', b: ['Desktop is the v2.4 compact footer, unchanged', 'Down chevron instead of + and a cleaner layout', 'Clean tabs, card tabs, quick actions, four tabs, minimal'] },
+    '2.4': { s: 'Footer reorganised (#5 Compact chosen)', b: ['Services in three columns that match the menu, plus a Company column', 'Contact details grouped with labels; legal links on their own row', 'Five layouts: contact band, brand left, call-to-action strip, light, compact'] },
+    '2.3': { s: 'Reactive step-by-step quote form', b: ['Eight job types; picking one swaps in 4-5 specific options; Something else becomes a text box', 'Step 2 questions change with the job chosen', 'What happens next note; five ways of separating it from Areas we cover'] },
+    '2.2': { s: 'Get a quote section reworked', b: ['New form: job chips, floating labels, photo button', 'Five layouts: split, step-by-step, navy panel, wide card, sentence', 'Contact details reduced to one quiet line'] },
+    '2.1': { s: 'Five takes on the recent-work section', b: ['v1.4 look restored: titles and pins under the photos', '1.4 style (two rows), larger rows, grid, carousel, feature photo', 'Everything else as v2.0'] },
+    '2.0': { s: 'Services as three carousels', b: ['Inside the home, Outside the home, Commercial & property maintenance, six cards each', 'Why Cleeve laid out like What we do, with an About us link', 'Project titles under the photos, location inside; three-column services menu'] },
+    '1.9': { s: 'Areas we cover section added', b: ['Sits between the quote form and the footer', 'Five layouts: three marquee rows, intro beside rows, tag cloud, columns, base and nearby', 'Town list is a placeholder'] },
+    '1.8': { s: 'Cheltenham-only hero wording', b: ['Five wordings aimed at handyman, DIY, home improvement and landscaping searches', 'Other towns removed from the hero and meta description', '“One call does it all” dropped'] },
+    '1.7': { s: 'Hero says we do commercial work too', b: ['Clearer ticks and wording', 'Homes and Businesses lines, or a quiet commercial link under the checks', 'Combined version suggested'] },
+    '1.6': { s: 'Services as icon cards', b: ['Five takes: soft, round, outline, detail bullets, group panels', 'Amber bar under the header', 'Project names inside the marquee photos'] },
+    '1.5': { s: 'Five new services sections', b: ['Icon cards, two panels, tabs, hairline grid, accordion', 'Light backgrounds only'] },
+    '1.4': { s: 'Local projects marquee', b: ['Two rows scrolling in opposite directions', 'One contact card', 'No gap above the footer on mobile'] },
+    '1.3': { s: 'Simpler contact and cards', b: ['No amber contact bar', 'One quote button', 'Short cards mixing inside and outside work'] },
+    '1.2': { s: 'Single-photo hero', b: ['Services split into Inside the home and Outside', 'No contact strip', 'One clear quote button'] },
+    '1.1': { s: 'Refinements of 1.0 #4', b: ['Split hero with project photos', 'Softer corners, amber strip, service cards'] },
+    '1.1 draft': { s: 'The draft before 1.1', b: ['Single page, kept for reference'] },
+    '1.0': { s: 'First batch of concepts', b: ['Five different directions, from a subtle refresh to a contemporary redesign'] }
+  };
+  var vtip = document.createElement('div'); vtip.className = 'vtip'; document.body.appendChild(vtip);
+  function showTip(btn) {
+    var t = VERSION_TIPS[btn.dataset.ver]; if (!t) return;
+    vtip.innerHTML = '<b>' + t.s + '</b><ul>' + t.b.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    vtip.style.display = 'block';
+    var r = btn.getBoundingClientRect();
+    vtip.style.top = (r.bottom + 8) + 'px';
+    vtip.style.left = Math.max(8, Math.min(r.left, window.innerWidth - vtip.offsetWidth - 8)) + 'px';
+  }
+  function hideTip() { vtip.style.display = 'none'; }
+  document.querySelectorAll('#versions button').forEach(function (b) {
+    b.addEventListener('mouseenter', function () { showTip(b); });
+    b.addEventListener('mouseleave', hideTip);
+    b.addEventListener('focus', function () { showTip(b); });
+    b.addEventListener('blur', hideTip);
+    b.addEventListener('click', hideTip);
+  });
+  var SIZES = { desktop: [1440, 900], tablet: [768, 1024], mobile: [390, 844] };
+  var state = { ver: '2.5', c: 0, v: 'desktop' };
+
+  var concepts = document.getElementById('concepts');
+  function buildConcepts() {
+    concepts.innerHTML = '';
+    CONCEPTS.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.innerHTML = (CONCEPTS.length > 1 ? '<b>' + (i + 1) + '</b>' : '') + c.name;
+      b.onclick = function () { set({ c: i }); };
+      concepts.appendChild(b);
+    });
+  }
+  document.querySelectorAll('#versions button').forEach(function (b) {
+    b.onclick = function () { set({ ver: b.dataset.ver, c: 0 }); };
+  });
+  document.querySelectorAll('#views button').forEach(function (b) {
+    b.onclick = function () { set({ v: b.dataset.view }); };
+  });
+
+  function frame(view, src) {
+    var w = SIZES[view][0], h = SIZES[view][1];
+    var el = document.createElement('div'); el.className = 'frame'; el.dataset.view = view;
+    el.innerHTML = '<div class="lbl"><span>' + view.charAt(0).toUpperCase() + view.slice(1) + '</span><span>' + w + ' px</span></div><div class="box"><iframe title="' + view + ' preview" src="' + src + '"></iframe></div>';
+    var ifr = el.querySelector('iframe'); ifr.width = w; ifr.style.width = w + 'px';
+    var hashAt = src.indexOf('#');
+    if (hashAt > -1) {
+      var id = src.slice(hashAt + 1);
+      var jump = function () {
+        try { var t = ifr.contentDocument.getElementById(id); if (t) { ifr.contentDocument.documentElement.style.scrollBehavior = 'auto'; ifr.contentWindow.scrollTo(0, t.getBoundingClientRect().top + ifr.contentWindow.scrollY - 82); } } catch (e) {}
+      };
+      ifr.addEventListener('load', function () { jump(); setTimeout(jump, 400); setTimeout(jump, 1200); });
+    }
+    return el;
+  }
+
+  function fit() {
+    var stage = document.getElementById('stage');
+    var frames = stage.querySelectorAll('.frame');
+    var availW = stage.clientWidth - 40 - (frames.length - 1) * 28;
+    var availH = stage.clientHeight - 40 - 22;
+    var totalW = 0; frames.forEach(function (f) { totalW += SIZES[f.dataset.view][0]; });
+    var scale = Math.min(1, availW / totalW);
+    frames.forEach(function (f) {
+      var w = SIZES[f.dataset.view][0];
+      var h = Math.max(availH / scale, 600);
+      var ifr = f.querySelector('iframe');
+      ifr.style.height = h + 'px';
+      ifr.style.transform = 'scale(' + scale + ')';
+      var box = f.querySelector('.box');
+      box.style.width = (w * scale) + 'px'; box.style.height = (h * scale) + 'px';
+      f.querySelector('.lbl span:last-child').textContent = w + ' px' + (scale < 1 ? ' · shown at ' + Math.round(scale * 100) + '%' : '');
+    });
+  }
+
+  function render() {
+    CONCEPTS = VERSIONS[state.ver];
+    if (state.c >= CONCEPTS.length) state.c = 0;
+    buildConcepts();
+    document.querySelectorAll('#versions button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.ver === state.ver); });
+    var c = CONCEPTS[state.c]; var target = c.file + (c.anchor && c.anchor !== 'top' ? '#' + c.anchor : '');
+    concepts.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-pressed', i === state.c); });
+    document.querySelectorAll('#views button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === state.v); });
+    document.getElementById('note').innerHTML = '<b>v' + state.ver + (CONCEPTS.length > 1 ? ' · ' + (state.c + 1) : '') + ' · ' + c.name + '</b><span>' + c.note + '</span>';
+    document.getElementById('open').href = target;
+    var stage = document.getElementById('stage'); stage.innerHTML = '';
+    (state.v === 'both' ? ['desktop', 'mobile'] : [state.v]).forEach(function (v) { stage.appendChild(frame(v, target)); });
+    fit();
+    history.replaceState(null, '', '#v' + state.ver + '-' + (state.c + 1) + '-' + state.v);
+  }
+  function set(p) { for (var k in p) state[k] = p[k]; render(); }
+
+  var m = decodeURIComponent(location.hash).match(/^#v([\d. a-z]+)-(\d)-(\w+)/);
+  if (m && VERSIONS[m[1]] && VERSIONS[m[1]][m[2] - 1] && (SIZES[m[3]] || m[3] === 'both')) { state.ver = m[1]; state.c = m[2] - 1; state.v = m[3]; }
+  window.addEventListener('resize', fit);
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var n = parseInt(e.key, 10);
+    if (n >= 1 && n <= CONCEPTS.length) set({ c: n - 1 });
+    var v = { d: 'desktop', t: 'tablet', m: 'mobile', b: 'both' }[e.key.toLowerCase()];
+    if (v) set({ v: v });
+    if (e.key === 'ArrowRight') set({ c: (state.c + 1) % CONCEPTS.length });
+    if (e.key === 'ArrowLeft') set({ c: (state.c + CONCEPTS.length - 1) % CONCEPTS.length });
+  });
+  render();
+</script>
+</body>
+</html>

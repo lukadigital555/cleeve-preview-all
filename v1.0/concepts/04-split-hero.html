@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept 4 · Split hero · Cleeve Handyman &amp; Garden Services</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  /* Concept 4: navy hero split with a grid of real project photos, an amber strip carrying contact
+     details, a fuller services grid (including the partner cleaning services), and the amber quote panel kept. */
+  .hdr { background: var(--navy); position: relative; }
+  .hdr .wrap { display: flex; align-items: center; gap: 36px; height: 84px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; color: #fff; }
+  .brand img { width: 50px; height: 50px; }
+  .brand span { font-weight: 600; font-size: 17px; line-height: 1.2; }
+  .brand small { display: block; color: var(--amber); font-weight: 400; font-size: 13px; letter-spacing: .06em; }
+  .nav ul { display: flex; gap: 28px; }
+  .nav a { color: #fff; text-decoration: none; font-size: 15px; font-weight: 500; }
+  .nav a:hover, .nav a[aria-current] { color: var(--amber); }
+  .hdr .btn { padding: 11px 20px; font-size: 14px; }
+  .menu-btn { display: none; background: none; border: 0; color: var(--amber); font-size: 28px; cursor: pointer; }
+
+  .hero { background: var(--navy); color: #d3dce6; }
+  .hero .wrap { display: grid; grid-template-columns: 5fr 6fr; gap: 56px; align-items: center; padding-top: 56px; padding-bottom: 64px; }
+  .hero .eyebrow { color: var(--amber); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; margin-bottom: 14px; }
+  .hero h1 { color: #fff; font-size: clamp(32px, 3.8vw, 46px); font-weight: 600; margin-bottom: 18px; }
+  .hero .lead { font-size: 18px; font-weight: 300; margin-bottom: 30px; }
+  .hero .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mosaic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+  .strip { background: var(--amber); color: var(--navy); }
+  .strip ul { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .strip li { display: flex; align-items: center; gap: 14px; padding: 20px 24px; border-left: 1px solid rgba(0,44,84,.2); font-size: 15px; }
+  .strip li:first-child { border-left: 0; padding-left: 0; }
+  .strip .icon { font-size: 24px; }
+  .strip b { display: block; font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .strip a { color: var(--navy); text-decoration: none; font-weight: 500; font-size: 17px; }
+
+  .sec { padding: 88px 0; }
+  .sec h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 12px; }
+  .sec-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; margin-bottom: 36px; }
+  .sec-head p { max-width: 40em; }
+
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 20px; }
+  .svc { text-decoration: none; color: inherit; display: block; }
+  .svc img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 14px; }
+  .svc h3 { font-size: 18px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+  .svc h3 .icon { color: var(--amber-dark); font-size: 18px; }
+  .svc p { font-size: 15px; }
+  .svc:hover h3 { text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .partner { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 3fr 9fr; gap: 20px; }
+  .partner h3 { font-size: 18px; }
+  .partner p.note { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .partner p.note a { color: var(--navy); }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  .intro { background: var(--paper); }
+  .intro .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: end; }
+  .intro .art img { width: 100%; max-width: 460px; }
+  .intro .txt { padding-bottom: 72px; }
+  .intro .eyebrow { color: var(--amber-dark); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; margin-bottom: 10px; }
+  .intro .ticks { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px 20px; margin-top: 28px; }
+  .intro .ticks li { font-size: 15px; }
+  .intro.sec { padding-bottom: 0; }
+
+  .values { background: var(--navy); color: #c9d3de; padding: 76px 0; }
+  .values ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+  .values .icon { font-size: 40px; color: var(--amber); stroke-width: 1.3; margin-bottom: 16px; }
+  .values h3 { color: var(--amber); font-size: 20px; margin-bottom: 8px; }
+  .values p { font-size: 15px; }
+
+  .quote .wrap { display: grid; grid-template-columns: 7fr 4fr; gap: 56px; }
+  .panel { background: var(--amber); padding: 44px; }
+  .panel h2 { margin-bottom: 6px; }
+  .panel > p { color: var(--navy); margin-bottom: 26px; }
+  .panel .input { border-color: transparent; }
+  .panel .file-drop { background: rgba(255,255,255,.55); border-color: rgba(0,44,84,.4); color: var(--navy); }
+  .panel .btn { margin-top: 8px; }
+  .contact h2 { font-size: 24px; margin-bottom: 20px; }
+  .contact dl { margin: 0; }
+  .contact dt { font-weight: 600; color: var(--navy); margin-top: 18px; font-size: 15px; }
+  .contact dd { margin: 2px 0 0; }
+  .contact a { color: var(--ink); text-decoration: none; }
+  .contact a:hover { text-decoration: underline; }
+
+  .ftr { background: var(--navy); color: #a8b5c3; font-size: 15px; }
+  .ftr .cols { display: grid; grid-template-columns: 4fr 3fr 3fr 3fr; gap: 32px; padding: 56px 0 40px; }
+  .ftr h4 { color: var(--amber); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px; }
+  .ftr li { margin-bottom: 6px; }
+  .ftr a { color: #fff; text-decoration: none; }
+  .ftr a:hover { text-decoration: underline; }
+  .ftr .brand { margin-bottom: 14px; }
+  .ftr .base { border-top: 1px solid rgba(255,255,255,.12); padding: 18px 0; font-size: 13px; }
+
+  @media (max-width: 1000px) {
+    .nav, .hdr .btn { display: none; }
+    .menu-btn { display: block; }
+    .nav.is-open { display: block; position: absolute; top: 84px; left: 0; right: 0; background: var(--navy); z-index: 5; }
+    .nav.is-open ul { flex-direction: column; gap: 0; padding: 0 var(--gutter) 16px; }
+    .nav.is-open a { display: block; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.1); }
+    .hero .wrap, .quote .wrap { grid-template-columns: 1fr; }
+    .grid4 { grid-template-columns: 1fr 1fr; }
+    .partner { grid-template-columns: 1fr; }
+    .intro .wrap { grid-template-columns: 1fr; gap: 0; }
+    .intro .txt { padding-bottom: 32px; order: -1; }
+    .intro .art img { margin: 0 auto; max-width: 340px; }
+    .values ul { grid-template-columns: 1fr 1fr; }
+    .ftr .cols { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .hdr .wrap { height: 72px; }
+    .nav.is-open { top: 72px; }
+    .brand img { width: 42px; height: 42px; }
+    .brand span { font-size: 15px; }
+    .hero .wrap { padding-top: 40px; padding-bottom: 40px; gap: 36px; }
+    .hero .actions .btn { flex: 1 1 100%; }
+    .mosaic { gap: 4px; margin: 0 calc(var(--gutter) * -1); }
+    .strip ul { grid-template-columns: 1fr; }
+    .strip li { border-left: 0; border-top: 1px solid rgba(0,44,84,.2); padding: 14px 0; }
+    .strip li:first-child { border-top: 0; }
+    .sec { padding: 60px 0; }
+    .sec-head { grid-template-columns: 1fr; }
+    .grid4, .grid3 { grid-template-columns: 1fr 1fr; gap: 20px 14px; }
+    .svc h3 { font-size: 16px; }
+    .svc p { display: none; }
+    .intro .ticks { grid-template-columns: 1fr 1fr; }
+    .values ul { grid-template-columns: 1fr; gap: 28px; }
+    .panel { padding: 28px 20px; margin: 0 calc(var(--gutter) * -1); }
+    .ftr .cols { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="../../assets/images/web/logo-mark.png" alt="" width="50" height="50"><span>Cleeve Handyman<small>&amp; Garden Services</small></span></a>
+    <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="#" aria-current="page">Home</a></li><li><a href="#">Services</a></li><li><a href="#">Contact us</a></li></ul></nav>
+    <a class="btn" href="#quote">Request a quote</a>
+    <button class="menu-btn" data-menu-toggle aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg class="icon"><use href="../shared/icons.svg#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">No job too big or small</p>
+        <h1>Need a handyman in Cheltenham?</h1>
+        <p class="lead">One call does it all. Home improvements, DIY, maintenance installs, repairs and garden work for homes and businesses across Gloucestershire and the Cotswolds.</p>
+        <div class="actions"><a class="btn" href="#quote">Get a quote</a><a class="btn btn--outline" href="tel:07535649352">Call us today</a></div>
+      </div>
+      <div class="mosaic">
+        <img src="../../assets/images/web/decking.jpg" alt="New decking and lawn in a Cheltenham garden" width="680" height="476">
+        <img src="../../assets/images/web/fencing-install.jpg" alt="Timber fence panels above a Cotswold stone wall" width="680" height="476">
+        <img src="../../assets/images/web/landscaping.jpg" alt="Landscaped garden with raised beds" width="680" height="476">
+        <img src="../../assets/images/web/driveway-cleaning.jpg" alt="Cleaned block paving driveway" width="584" height="406">
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap"><ul>
+      <li><svg class="icon"><use href="../shared/icons.svg#i-phone"/></svg><span><b>Call us</b><a href="tel:07535649352">07535 649352</a></span></li>
+      <li><svg class="icon"><use href="../shared/icons.svg#i-mail"/></svg><span><b>Email</b><a href="mailto:cleevehandyman@gmail.com">cleevehandyman@gmail.com</a></span></li>
+      <li><svg class="icon"><use href="../shared/icons.svg#i-pin"/></svg><span><b>Covering</b>Cheltenham, Gloucester, Tewkesbury, Evesham &amp; the Cotswolds</span></li>
+    </ul></div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>Our services</h2><p>From general odd jobs to larger projects, depending on your needs.</p></div>
+        <a class="link-arrow" href="#">View all services <svg class="icon"><use href="../shared/icons.svg#i-arrow"/></svg></a>
+      </div>
+      <div class="grid4">
+        <a class="svc" href="#"><img src="../../assets/images/web/odd-jobs.jpg" alt="" width="800" height="560"><h3>Odd jobs &amp; DIY <svg class="icon"><use href="../shared/icons.svg#i-arrow"/></svg></h3><p>Hanging items, unblocking toilets, mounting TV brackets and more.</p></a>
+        <a class="svc" href="#"><img src="../../assets/images/web/fencing.jpg" alt="" width="680" height="476"><h3>Fencing <svg class="icon"><use href="../shared/icons.svg#i-arrow"/></svg></h3><p>Full installations, panel repairs and post replacements.</p></a>
+        <a class="svc" href="#"><img src="../../assets/images/web/fencing-decking.jpg" alt="" width="800" height="560"><h3>Decking <svg class="icon"><use href="../shared/icons.svg#i-arrow"/></svg></h3><p>Complete decking, from new installations to repairs and maintenance.</p></a>
+        <a class="svc" href="#"><img src="../../assets/images/web/landscaping.jpg" alt="" width="680" height="476"><h3>Landscape gardening <svg class="icon"><use href="../shared/icons.svg#i-arrow"/></svg></h3><p>Design, installation and ongoing garden maintenance.</p></a>
+      </div>
+      <div class="partner">
+        <div><h3>Exterior cleaning</h3><p class="note">Carried out with our trusted <a href="https://tivolipressurewashing.co.uk/">local exterior cleaning partner</a>.</p></div>
+        <div class="grid3">
+          <a class="svc" href="#"><img src="../../assets/images/web/driveway-cleaning.jpg" alt="" width="584" height="406"><h3>Driveway cleaning <svg class="icon"><use href="../shared/icons.svg#i-arrow"/></svg></h3></a>
+          <a class="svc" href="#"><img src="../../assets/images/web/patio-cleaning.jpg" alt="" width="584" height="406"><h3>Patio cleaning <svg class="icon"><use href="../shared/icons.svg#i-arrow"/></svg></h3></a>
+          <a class="svc" href="#"><img src="../../assets/images/web/decking-cleaning.jpg" alt="" width="584" height="406"><h3>Decking cleaning <svg class="icon"><use href="../shared/icons.svg#i-arrow"/></svg></h3></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec intro">
+    <div class="wrap">
+      <div class="art"><img src="../../assets/images/web/handyman.png" alt="" width="720" height="619"></div>
+      <div class="txt">
+        <p class="eyebrow">Your local go-to</p>
+        <h2>Professional trade services across Cheltenham</h2>
+        <p>We are your local go-to for home improvements, DIY, maintenance installs and repairs, providing professional trade services for residential, commercial and industrial projects across Cheltenham, Gloucester, Tewkesbury, Evesham and the Cotswolds.</p>
+        <ul class="ticks"><li>Home improvements</li><li>Carpentry</li><li>Kitchens &amp; bathrooms</li><li>Flooring &amp; tiling</li><li>Interior &amp; exterior DIY</li><li>Decorating</li><li>Plumbing &amp; electrical</li><li>Commercial services</li><li>Office services</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="values" aria-label="Why choose us">
+    <div class="wrap"><ul>
+      <li><svg class="icon"><use href="../shared/icons.svg#i-heart"/></svg><h3>Friendly</h3><p>Friendly and approachable. Tell us what works for you and we’ll do our best to make it happen.</p></li>
+      <li><svg class="icon"><use href="../shared/icons.svg#i-badge"/></svg><h3>Skilled</h3><p>Over 15 years’ experience in the trade, with a range of skills that make us an all-round solution.</p></li>
+      <li><svg class="icon"><use href="../shared/icons.svg#i-star"/></svg><h3>Safe</h3><p>A safe, controlled way of working, always aiming to finish within the agreed time frame.</p></li>
+      <li><svg class="icon"><use href="../shared/icons.svg#i-cal"/></svg><h3>Reliable</h3><p>We stick to the schedule, and where that isn’t possible we keep you in the loop.</p></li>
+    </ul></div>
+  </section>
+
+  <section class="sec quote" id="quote">
+    <div class="wrap">
+      <form class="panel" onsubmit="return false">
+        <h2>Get a quote</h2>
+        <p>Tell us about the job. Photos help us quote accurately.</p>
+        <div class="form-grid">
+          <div class="field"><label for="n">Name</label><input class="input" id="n" autocomplete="name"></div>
+          <div class="field"><label for="e">Email</label><input class="input" id="e" type="email" autocomplete="email"></div>
+          <div class="field"><label for="p">Mobile / WhatsApp number</label><input class="input" id="p" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="pc">Postcode</label><input class="input" id="pc" autocomplete="postal-code"></div>
+          <div class="field full"><label for="a">Address</label><input class="input" id="a" autocomplete="street-address"></div>
+          <div class="field full"><label for="d">Details of work required</label><textarea class="input" id="d"></textarea></div>
+          <div class="field"><label for="h">How did you hear about us?</label><select class="input" id="h"><option>Please choose</option><option>Return customer</option><option>Word of mouth / through a friend</option><option>Google</option><option>Facebook</option><option>Instagram</option><option>Other</option></select></div>
+          <div class="field"><span class="label">Photos <span class="hint">(optional, up to 3 × 8 MB)</span></span><div class="file-drop"><svg class="icon" style="font-size:20px"><use href="../shared/icons.svg#i-upload"/></svg><strong>Add photos</strong></div></div>
+        </div>
+        <button class="btn btn--navy" type="submit">Send enquiry</button>
+      </form>
+      <div class="contact">
+        <h2>Ways to get in touch</h2>
+        <p>Prefer to talk it through? Give us a call or send an email.</p>
+        <dl>
+          <dt>Mobile</dt><dd><a href="tel:07535649352">07535 649352</a></dd>
+          <dt>Office</dt><dd><a class="unverified" title="Unverified: site also shows 01242 808483" href="tel:01242802151">01242 802151</a></dd>
+          <dt>Email</dt><dd><a href="mailto:cleevehandyman@gmail.com">cleevehandyman@gmail.com</a></dd>
+          <dt>Address</dt><dd>Bath Road, Cheltenham, GL53 7HG</dd>
+          <dt>Areas we cover</dt><dd>Bishops Cleeve, Cheltenham, Evesham, Gloucester, Tewkesbury and the Cotswolds</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="brand" href="#"><img src="../../assets/images/web/logo-mark.png" alt="" width="50" height="50"><span>Cleeve Handyman<small>&amp; Garden Services</small></span></a><p>One call does it all. No job too small.</p></div>
+      <div><h4>Services</h4><ul><li><a href="#">Odd jobs &amp; DIY</a></li><li><a href="#">Fencing</a></li><li><a href="#">Decking</a></li><li><a href="#">Landscape gardening</a></li><li><a href="#">All services</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:07535649352">07535 649352</a></li><li><a href="mailto:cleevehandyman@gmail.com">cleevehandyman@gmail.com</a></li><li><a href="#quote">Request a quote</a></li></ul></div>
+      <div><h4>Find us</h4><p><a href="https://www.google.com/maps/?cid=11857975127430304845">Bath Road, Cheltenham, GL53 7HG</a></p></div>
+    </div>
+    <p class="base">© 2026 Cleeve Handyman &amp; Garden Services</p>
+  </div>
+</footer>
+<script src="../shared/menu.js"></script>
+</body>
+</html>

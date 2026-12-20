@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 1 · Homepage concepts · Cleeve Handyman preview</title>
+<style>
+  /* Preview tool only: deliberately neutral so it never reads as part of a design. */
+  :root { --bar: #1d1f22; --bar2: #2a2d31; --txt: #e6e6e6; --dim: #9a9ea4; --on: #ffffff; --stage: #e9eaec; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; background: var(--stage); display: flex; flex-direction: column; }
+  .bar { background: var(--bar); color: var(--txt); display: flex; align-items: center; gap: 18px; padding: 8px 14px; flex-wrap: wrap; }
+  .bar h1 { font-size: 13px; font-weight: 600; margin: 0 8px 0 0; white-space: nowrap; }
+  .bar h1 span { color: var(--dim); font-weight: 400; }
+  .group { display: flex; background: var(--bar2); border-radius: 4px; padding: 2px; }
+  .group button { background: none; border: 0; color: var(--dim); font: inherit; padding: 6px 11px; border-radius: 3px; cursor: pointer; white-space: nowrap; }
+  .group button:hover { color: var(--on); }
+  .group button[aria-pressed="true"] { background: #4a4f56; color: var(--on); }
+  .group button b { font-weight: 600; margin-right: 4px; }
+  .spacer { flex: 1; }
+  .bar a { color: var(--dim); text-decoration: none; }
+  .bar a:hover { color: var(--on); text-decoration: underline; }
+  .note { background: var(--bar2); color: var(--txt); padding: 7px 14px; display: flex; gap: 10px; align-items: baseline; border-top: 1px solid #000; }
+  .note b { white-space: nowrap; }
+  .note span { color: #c3c6ca; }
+  .stage { flex: 1; overflow: auto; display: flex; justify-content: center; align-items: flex-start; gap: 28px; padding: 20px; }
+  .frame { flex: none; display: flex; flex-direction: column; gap: 6px; }
+  .frame .lbl { color: #5f6368; font-size: 12px; display: flex; justify-content: space-between; }
+  .frame .box { overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+  .frame iframe { border: 0; display: block; transform-origin: 0 0; background: #fff; }
+  kbd { font: 11px ui-monospace, monospace; color: var(--dim); border: 1px solid #44484e; border-radius: 3px; padding: 0 4px; }
+  .keys { color: var(--dim); white-space: nowrap; }
+  @media (max-width: 900px) { .keys { display: none; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Cleeve Handyman <span>· Phase 1 homepage</span></h1>
+  <div class="group" id="concepts" role="group" aria-label="Concept"></div>
+  <div class="group" id="views" role="group" aria-label="Viewport">
+    <button data-view="desktop">Desktop</button>
+    <button data-view="tablet">Tablet</button>
+    <button data-view="mobile">Mobile</button>
+    <button data-view="both">Desktop + mobile</button>
+  </div>
+  <span class="spacer"></span>
+  <span class="keys"><kbd>1</kbd>–<kbd>5</kbd> concept · <kbd>D</kbd> <kbd>T</kbd> <kbd>M</kbd> <kbd>B</kbd> view</span>
+  <a id="open" href="#" target="_blank" rel="noopener">Open on its own ↗</a>
+</header>
+<div class="note" id="note"></div>
+<main class="stage" id="stage"></main>
+
+<script>
+  var CONCEPTS = [
+    { file: 'concepts/01-subtle-refresh.html', name: 'Subtle refresh',
+      note: 'The current page, tidied: same centred navy hero, overlapping cards with amber bars, handyman image and amber quote panel. Calmer type, consistent spacing, labelled form fields.' },
+    { file: 'concepts/02-refined-classic.html', name: 'Refined classic',
+      note: 'Same order, left-aligned. Logo gains its wordmark and phone in the header; hero shows a real project photo; cards use text links instead of three amber bars; contact details move into a navy side panel.' },
+    { file: 'concepts/03-structured.html', name: 'Structured',
+      note: 'Keeps the centred hero and overlapping tiles, adds a slim contact bar and white header. Services become a ruled, linked list; values move to a light row; the quote form sits on navy.' },
+    { file: 'concepts/04-split-hero.html', name: 'Split hero',
+      note: 'Navy hero split with four real project photos, then an amber contact strip. Fuller services grid including the partner cleaning services; amber quote panel kept; fuller footer.' },
+    { file: 'concepts/05-contemporary.html', name: 'Contemporary',
+      note: 'Furthest step, still the same brand: white sticky header with phone, edge-to-edge hero photo, featured services plus a grouped index, values beside the intro, grouped quote form, sticky call/quote bar on mobile.' }
+  ];
+  var SIZES = { desktop: [1440, 900], tablet: [768, 1024], mobile: [390, 844] };
+  var state = { c: 0, v: 'desktop' };
+
+  var concepts = document.getElementById('concepts');
+  CONCEPTS.forEach(function (c, i) {
+    var b = document.createElement('button');
+    b.innerHTML = '<b>' + (i + 1) + '</b>' + c.name;
+    b.onclick = function () { set({ c: i }); };
+    concepts.appendChild(b);
+  });
+  document.querySelectorAll('#views button').forEach(function (b) {
+    b.onclick = function () { set({ v: b.dataset.view }); };
+  });
+
+  function frame(view, src) {
+    var w = SIZES[view][0], h = SIZES[view][1];
+    var el = document.createElement('div'); el.className = 'frame'; el.dataset.view = view;
+    el.innerHTML = '<div class="lbl"><span>' + view.charAt(0).toUpperCase() + view.slice(1) + '</span><span>' + w + ' px</span></div><div class="box"><iframe title="' + view + ' preview" src="' + src + '"></iframe></div>';
+    var ifr = el.querySelector('iframe'); ifr.width = w; ifr.style.width = w + 'px';
+    return el;
+  }
+
+  function fit() {
+    var stage = document.getElementById('stage');
+    var frames = stage.querySelectorAll('.frame');
+    var availW = stage.clientWidth - 40 - (frames.length - 1) * 28;
+    var availH = stage.clientHeight - 40 - 22;
+    var totalW = 0; frames.forEach(function (f) { totalW += SIZES[f.dataset.view][0]; });
+    var scale = Math.min(1, availW / totalW);
+    frames.forEach(function (f) {
+      var w = SIZES[f.dataset.view][0];
+      var h = Math.max(availH / scale, 600);
+      var ifr = f.querySelector('iframe');
+      ifr.style.height = h + 'px';
+      ifr.style.transform = 'scale(' + scale + ')';
+      var box = f.querySelector('.box');
+      box.style.width = (w * scale) + 'px'; box.style.height = (h * scale) + 'px';
+      f.querySelector('.lbl span:last-child').textContent = w + ' px' + (scale < 1 ? ' · shown at ' + Math.round(scale * 100) + '%' : '');
+    });
+  }
+
+  function render() {
+    var c = CONCEPTS[state.c];
+    concepts.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-pressed', i === state.c); });
+    document.querySelectorAll('#views button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === state.v); });
+    document.getElementById('note').innerHTML = '<b>' + (state.c + 1) + ' · ' + c.name + '</b><span>' + c.note + '</span>';
+    document.getElementById('open').href = c.file;
+    var stage = document.getElementById('stage'); stage.innerHTML = '';
+    (state.v === 'both' ? ['desktop', 'mobile'] : [state.v]).forEach(function (v) { stage.appendChild(frame(v, c.file)); });
+    fit();
+    history.replaceState(null, '', '#' + (state.c + 1) + '-' + state.v);
+  }
+  function set(p) { for (var k in p) state[k] = p[k]; render(); }
+
+  var m = location.hash.match(/^#(\d)-(\w+)/);
+  if (m && CONCEPTS[m[1] - 1] && (SIZES[m[2]] || m[2] === 'both')) { state.c = m[1] - 1; state.v = m[2]; }
+  window.addEventListener('resize', fit);
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var n = parseInt(e.key, 10);
+    if (n >= 1 && n <= CONCEPTS.length) set({ c: n - 1 });
+    var v = { d: 'desktop', t: 'tablet', m: 'mobile', b: 'both' }[e.key.toLowerCase()];
+    if (v) set({ v: v });
+    if (e.key === 'ArrowRight') set({ c: (state.c + 1) % CONCEPTS.length });
+    if (e.key === 'ArrowLeft') set({ c: (state.c + CONCEPTS.length - 1) % CONCEPTS.length });
+  });
+  render();
+</script>
+</body>
+</html>
