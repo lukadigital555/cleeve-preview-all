@@ -1628,3 +1628,9 @@ body.cb-open { overflow: hidden; }
   .ic-more .icon { font-size: 16px; }
   .ic-card--round .ic-more { justify-content: center; align-self: center; }
 }
+
+/* mobile: hero checks in one tidy aligned column */
+@media (max-width: 640px) {
+  .hero .ticks { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 26px; font-size: 15px; justify-content: start; }
+  .hero .ticks li { align-items: center; line-height: 1.3; }
+}
