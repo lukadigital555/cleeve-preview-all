@@ -1634,3 +1634,10 @@ body.cb-open { overflow: hidden; }
   .hero .ticks { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 26px; font-size: 15px; justify-content: start; }
   .hero .ticks li { align-items: center; line-height: 1.3; }
 }
+
+/* mobile: hero checks in two equal columns, in step with the photo grid below */
+@media (max-width: 640px) {
+  .hero .ticks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; margin-top: 26px; font-size: 14px; }
+  .hero .ticks li { align-items: flex-start; gap: 8px; line-height: 1.3; }
+  .hero .ticks li::before { flex-basis: 20px; height: 20px; background-size: 12px; margin-top: 0; }
+}
